@@ -8,7 +8,9 @@ Mục tiêu là tạo nền tảng kỹ thuật ổn định — Vite, Vanilla J
 
 ### Bao gồm (In Scope)
 - Khởi tạo dự án bằng **Vite + Vanilla JavaScript (ES6+) + HTML5 + CSS3** (theo [tech-stack.md](file:///g:/My Drive/GitHub/project/Coin-Collector-2D/specs/tech-stack.md)).
-- Thẻ HTML5 `<canvas>` với kích thước **800×600** (màn hình ngang desktop cổ điển).
+- Thẻ HTML5 `<canvas>` có **độ phân giải logic cố định 800×600** (tỷ lệ khung hình **4:3**).
+- Cơ chế hiển thị **responsive**: Canvas tự động co giãn theo không gian hiển thị của cửa sổ trình duyệt, luôn giữ đúng tỷ lệ **4:3** và không làm méo hình khi thay đổi kích thước cửa sổ.
+- Hệ tọa độ logic của game luôn giữ cố định ở **800×600**, không thay đổi theo kích thước hiển thị trên màn hình.
 - Vòng lặp Game Loop dùng `requestAnimationFrame`, có tính `deltaTime` và tách riêng `update(dt)` / `render(ctx)`.
 - Vẽ nền màn chơi cơ bản, dịu mắt trên Canvas.
 
@@ -20,5 +22,6 @@ Mục tiêu là tạo nền tảng kỹ thuật ổn định — Vite, Vanilla J
 - Giao diện Start/Game Over, chữ động viên, âm thanh và lưu High Score bằng `localStorage` (Phase 6–7).
 
 ## Quyết định kỹ thuật
-- **Kích thước Canvas:** `800x600` (màn hình ngang desktop), căn giữa trong khung trình duyệt.
+- **Độ phân giải logic & Hệ tọa độ:** Cố định `800×600` (tỷ lệ `4:3`). Mọi logic vẽ và tính toán tọa độ trong game luôn dựa trên không gian `800×600`.
+- **Hiển thị Responsive:** Canvas tự động co giãn (scale) vừa vặn với cửa sổ trình duyệt nhưng luôn giữ nguyên tỷ lệ `4:3` (không kéo giãn/méo hình), căn giữa trong viewport.
 - **Tech Stack:** Thuần Vanilla JS + HTML + CSS + HTML5 Canvas + Vite, không dùng game engine hay framework ngoài.
