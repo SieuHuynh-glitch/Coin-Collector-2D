@@ -10,12 +10,12 @@ Dự án được chia thành **7 Phase nhỏ, tập trung**, mỗi phase chỉ 
   - Thiết lập khung HTML5 Canvas và Game Loop (`requestAnimationFrame`).
   - Hiển thị nền màn chơi cơ bản.
 - **Để làm gì?**
-  - Tạo nền tảng kỹ thuật ổn định để mọi đối tượng game (vợt, xu, bom, hiệu ứng) có thể vẽ và cập nhật liên tục ở 60fps.
+  - Tạo nền tảng kỹ thuật ổn định để mọi đối tượng game (vợt, xu, bom, hiệu ứng) có thể vẽ và cập nhật liên tục, đảm bảo chuyển động mượt mà bằng `requestAnimationFrame` và `deltaTime`.
 - **Output ra gì?**
   - Trang web chạy được trên trình duyệt, hiển thị khung Canvas màn chơi với vòng lặp cập nhật liên tục.
 - **Kiểm tra output & Điều kiện qua Phase 2:**
   - Mở dev server không có lỗi console.
-  - Game Loop chạy đều (60fps), kích thước Canvas hiển thị đúng trên màn hình.
+  - Game Loop dùng `requestAnimationFrame` và tính `deltaTime` chạy liên tục, đảm bảo chuyển động mượt mà; kích thước Canvas hiển thị đúng trên màn hình.
 
 ---
 
