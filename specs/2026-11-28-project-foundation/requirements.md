@@ -1,13 +1,13 @@
 # Yêu cầu (Requirements): Phase 1 – Project Foundation
 
 ## Bối cảnh
-Đây là **Phase 1** của dự án **Coin Collector 2D** (theo [roadmap.md](file:///g:/My Drive/GitHub/project/Coin-Collector-2D/specs/roadmap.md)).
-Mục tiêu là tạo nền tảng kỹ thuật ổn định — Vite, Vanilla JS, HTML5 Canvas và vòng lặp `requestAnimationFrame` — để mọi đối tượng game ở các phase tiếp theo (vợt, xu, bom, chữ động viên) có thể vẽ và cập nhật liên tục ở 60fps.
+Đây là **Phase 1** của dự án **Coin Collector 2D** (theo [roadmap.md](../roadmap.md)).
+Mục tiêu là tạo nền tảng kỹ thuật ổn định — Vite, Vanilla JS, HTML5 Canvas và vòng lặp `requestAnimationFrame` — để mọi đối tượng game ở các phase tiếp theo (vợt, xu, bom, chữ động viên) có thể vẽ và cập nhật mượt mà.
 
 ## Phạm vi (Scope)
 
 ### Bao gồm (In Scope)
-- Khởi tạo dự án bằng **Vite + Vanilla JavaScript (ES6+) + HTML5 + CSS3** (theo [tech-stack.md](file:///g:/My Drive/GitHub/project/Coin-Collector-2D/specs/tech-stack.md)).
+- Khởi tạo dự án bằng **Vite + Vanilla JavaScript (ES6+) + HTML5 + CSS3** (theo [tech-stack.md](../tech-stack.md)).
 - Thẻ HTML5 `<canvas>` có **độ phân giải logic cố định 800×600** (tỷ lệ khung hình **4:3**).
 - Cơ chế hiển thị **responsive**: Canvas tự động co giãn theo không gian hiển thị của cửa sổ trình duyệt, luôn giữ đúng tỷ lệ **4:3** và không làm méo hình khi thay đổi kích thước cửa sổ.
 - Hệ tọa độ logic của game luôn giữ cố định ở **800×600**, không thay đổi theo kích thước hiển thị trên màn hình.

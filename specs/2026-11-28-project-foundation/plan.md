@@ -8,9 +8,9 @@
 ## 2. HTML5 Canvas & Vòng lặp Game (Game Loop)
 2.1. Thiết lập Canvas với độ phân giải logic cố định `800×600` (`canvas.width = 800`, `canvas.height = 600`) và lấy context `2d` trong `src/main.js` (hoặc module `src/game.js`).
 2.2. Đảm bảo cơ chế co giãn hiển thị (CSS/viewport scaling) không làm thay đổi `canvas.width` / `canvas.height` hay hệ tọa độ logic `800×600` của game.
-2.3. Xây dựng Game Loop dùng `requestAnimationFrame` kết hợp tính `deltaTime` để đảm bảo cập nhật mượt mà ở 60fps.
+2.3. Xây dựng Game Loop dùng `requestAnimationFrame` kết hợp tính `deltaTime` để đảm bảo chuyển động mượt mà theo thời gian thực.
 2.4. Tách rõ hai hàm vòng đời `update(dt)` và `render(ctx)` để các phase sau (vợt, xu, bom, UI) có thể tích hợp dễ dàng.
 
 ## 3. Nền màn chơi cơ bản & Kiểm thử
 3.1. Vẽ nền 2D thư giãn, sạch sẽ trên khung Canvas `800×600` (ví dụ: nền trời gradient dịu mắt) bên trong `render(ctx)`.
-3.2. Chạy dev server của Vite và kiểm tra trên trình duyệt ở nhiều kích thước cửa sổ khác nhau: Canvas tự co giãn giữ đúng tỷ lệ `4:3`, không méo hình, hệ tọa độ logic vẫn là `800×600`, Game Loop chạy ổn định ở 60fps và console trình duyệt không có lỗi.
+3.2. Chạy dev server của Vite và kiểm tra trên trình duyệt ở nhiều kích thước cửa sổ khác nhau: Canvas tự co giãn giữ đúng tỷ lệ `4:3`, không méo hình, hệ tọa độ logic vẫn là `800×600`, `requestAnimationFrame` / `deltaTime` / `update(dt)` / `render(ctx)` hoạt động chính xác cho trải nghiệm mượt mà, và console trình duyệt không có lỗi ứng dụng.
