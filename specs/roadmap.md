@@ -1,4 +1,4 @@
-# Roadmap: Coin Collector 2D
+# Roadmap: Stress Smash
 
 Dự án được chia thành **7 Phase nhỏ, tập trung**, mỗi phase chỉ giải quyết **một nhóm chức năng chi tiết** và có tiêu chí kiểm tra rõ ràng trước khi chuyển sang bước tiếp theo.
 
@@ -7,89 +7,90 @@ Dự án được chia thành **7 Phase nhỏ, tập trung**, mỗi phase chỉ 
 ## Phase 1 – Project Foundation
 - **Xây dựng chức năng gì?**
   - Khởi tạo dự án (Vite + Vanilla JS + HTML + CSS).
-  - Thiết lập khung HTML5 Canvas và Game Loop (`requestAnimationFrame`).
-  - Hiển thị nền màn chơi cơ bản.
+  - Thiết lập khung HTML5 Canvas (`800×600`, tỷ lệ `4:3`, responsive) và Game Loop (`requestAnimationFrame`).
+  - Hiển thị nền màn chơi **học đường đáng yêu, nhí nhảnh** (pastel tươi sáng / doodle học đường).
 - **Để làm gì?**
-  - Tạo nền tảng kỹ thuật ổn định để mọi đối tượng game (vợt, xu, bom, hiệu ứng) có thể vẽ và cập nhật liên tục, đảm bảo chuyển động mượt mà bằng `requestAnimationFrame` và `deltaTime`.
+  - Tạo nền tảng kỹ thuật ổn định để mọi đối tượng game (gậy bóng chày, tác nhân stress, tác nhân tốt, hiệu ứng) có thể vẽ và cập nhật liên tục, đảm bảo chuyển động mượt mà bằng `requestAnimationFrame` và `deltaTime`.
 - **Output ra gì?**
-  - Trang web chạy được trên trình duyệt, hiển thị khung Canvas màn chơi với vòng lặp cập nhật liên tục.
+  - Trang web chạy được trên trình duyệt, hiển thị khung Canvas màn chơi học đường với vòng lặp cập nhật liên tục.
 - **Kiểm tra output & Điều kiện qua Phase 2:**
   - Mở dev server không có lỗi console.
-  - Game Loop dùng `requestAnimationFrame` và tính `deltaTime` chạy liên tục, đảm bảo chuyển động mượt mà; kích thước Canvas hiển thị đúng trên màn hình.
+  - Game Loop dùng `requestAnimationFrame` và tính `deltaTime` chạy liên tục, đảm bảo chuyển động mượt mà; kích thước Canvas hiển thị đúng tỷ lệ `4:3` trên màn hình.
 
 ---
 
 ## Phase 2 – Player Control
 - **Xây dựng chức năng gì?**
-  - Tạo đối tượng vợt bắt xu.
-  - Điều khiển vợt di chuyển theo tọa độ chuột (`mousemove`).
-  - Xử lý giới hạn di chuyển để vợt không bị lọt ra ngoài mép Canvas.
+  - Tạo đối tượng **gậy bóng chày** kèm hình ảnh **bàn tay (SVG) đang nắm gậy**.
+  - Điều khiển gậy di chuyển theo tọa độ chuột (`mousemove`), ẩn con trỏ chuột mặc định trong Canvas (`cursor: none`).
+  - **Click chuột để vung gậy đập** (animation vung gậy mượt mà).
+  - Xử lý giới hạn di chuyển 4 biên để gậy không bị lọt ra ngoài mép Canvas và hiện thông báo nhắc nhở khi chuột ra ngoài vùng chơi.
 - **Để làm gì?**
-  - Đảm bảo cảm giác điều khiển mượt mà, trực quan bằng một tay — yếu tố cốt lõi của trải nghiệm thư giãn.
+  - Đảm bảo cảm giác điều khiển và vung gậy đập mượt mà, trực quan, vui nhộn — yếu tố cốt lõi của trải nghiệm xả stress.
 - **Output ra gì?**
-  - Người chơi thấy chiếc vợt trên màn chơi và di chuyển nó mượt mà theo con trỏ chuột trong phạm vi khung hình.
+  - Người chơi thấy bàn tay cầm gậy bóng chày di chuyển theo chuột trong phạm vi khung hình và vung gậy khi click chuột.
 - **Kiểm tra output & Điều kiện qua Phase 3:**
-  - Vợt bám sát vị trí chuột, không bị giật hay lệch tọa độ.
-  - Khi đưa chuột ra sát mép trái/phải, vợt dừng đúng biên và không biến mất khỏi Canvas.
+  - Gậy bám sát vị trí chuột, animation vung gậy mượt khi click.
+  - Khi đưa chuột ra sát 4 mép Canvas, gậy dừng đúng biên; khi chuột ra ngoài Canvas, hiện thông báo nhắc nhở.
 
 ---
 
-## Phase 3 – Coin System
+## Phase 3 – Stress Target System
 - **Xây dựng chức năng gì?**
-  - Sinh xu ngẫu nhiên từ phía trên màn hình.
-  - Phân loại xu theo màu sắc và hạng: **xu thường**, **xu to**, **xu đặc biệt**.
-  - Xử lý chuyển động rơi xuống của từng loại xu và dọn dẹp xu khi rơi khỏi màn hình.
+  - Sinh các **tác nhân gây stress** ngẫu nhiên từ phía trên màn hình.
+  - Phân loại theo **3 cấp độ stress** cho học sinh, sinh viên: **Nhẹ** (Thứ 2, Bài tập), **Vừa** (Deadline, Kiểm tra 15p), **Nặng** (Ôn thi cuối kì).
+  - Xử lý chuyển động rơi xuống của từng cấp độ và dọn dẹp khi rơi khỏi màn hình.
 - **Để làm gì?**
-  - Tạo ra đối tượng thu thập đa dạng, có nhịp độ rơi dễ chịu để người chơi hứng thú săn xu.
+  - Tạo ra các mục tiêu xả stress đa dạng, gần gũi với học sinh/sinh viên, có nhịp độ rơi từ dễ chịu đến nhanh để người chơi hứng thú đập tan stress.
 - **Output ra gì?**
-  - Các đồng xu với màu sắc và kích thước khác nhau rơi đều đặn từ trên xuống.
+  - Các tác nhân gây stress với tạo hình/nhãn và cấp độ khác nhau rơi đều đặn từ trên xuống.
 - **Kiểm tra output & Điều kiện qua Phase 4:**
-  - Cả 3 loại xu (thường, to, đặc biệt) đều xuất hiện đúng màu sắc, kích thước và tốc độ rơi hợp lý.
-  - Bộ nhớ không bị phình to (xu rơi khỏi đáy màn hình được xóa khỏi danh sách).
+  - Cả 3 cấp độ stress (Nhẹ, Vừa, Nặng) đều xuất hiện đúng tạo hình, kích thước và tốc độ rơi hợp lý.
+  - Bộ nhớ không bị phình to (vật thể rơi khỏi đáy màn hình được xóa khỏi danh sách).
 
 ---
 
 ## Phase 4 – Collision & Scoring
 - **Xây dựng chức năng gì?**
-  - Kiểm tra va chạm (collision detection) giữa vợt và các đồng xu.
-  - Xử lý thu thập xu (xu biến mất khi chạm vợt).
-  - Cộng điểm tương ứng theo từng loại xu (thường, to, đặc biệt).
+  - Kiểm tra va chạm (collision detection) khi người chơi **vung gậy đập trúng** các tác nhân gây stress.
+  - Xử lý hiệu ứng đập tan tác nhân stress (biến mất kèm hiệu ứng va chạm).
+  - Cộng điểm tương ứng theo từng cấp độ stress (Nhẹ < Vừa < Nặng).
 - **Để làm gì?**
-  - Hoàn thiện vòng lặp phần thưởng cốt lõi: bắt trúng xu → ghi nhận điểm số.
+  - Hoàn thiện vòng lặp phần thưởng cốt lõi: vung gậy đập trúng stress → ghi nhận điểm số.
 - **Output ra gì?**
-  - Khi vợt chạm xu, xu biến mất và điểm số hiện tại tăng lên đúng theo giá trị của loại xu đó.
+  - Khi click vung gậy trúng tác nhân stress, vật thể bị đập tan và điểm số hiện tại tăng lên đúng theo giá trị của cấp độ đó.
 - **Kiểm tra output & Điều kiện qua Phase 5:**
-  - Va chạm chính xác theo khung hình của vợt và xu.
-  - Điểm cộng đúng với từng loại xu (xu thường < xu to < xu đặc biệt).
+  - Va chạm chính xác theo khung hình vung gậy và tác nhân stress.
+  - Điểm cộng đúng với từng cấp độ (Nhẹ < Vừa < Nặng).
 
 ---
 
 ## Phase 5 – Game Rules
 - **Xây dựng chức năng gì?**
-  - Sinh chướng ngại vật là **các quả bom** rơi xuống.
-  - Xử lý va chạm giữa vợt và bom: bắt trúng bom sẽ **giảm 1 mạng** (trong tổng số **3 mạng**).
+  - Sinh **tác nhân tốt** (Chủ nhật, Ngày lễ, Trà sữa) rơi xen kẽ từ trên xuống.
+  - Xử lý va chạm khi vung gậy **đập nhầm tác nhân tốt**: bị **trừ 1 mạng** (trong tổng số **3 mạng**).
   - Quản lý điều kiện thua (hết 3 mạng → kết thúc ván chơi) và trạng thái ván chơi (`START`, `PLAYING`, `GAME_OVER`).
 - **Để làm gì?**
-  - Tạo thử thách nhẹ nhàng cho game, đúng với định hướng "chơi đến khi thua" trong `mission.md`.
+  - Tạo thử thách nhẹ nhàng, tinh nghịch (tránh đập nhầm ngày nghỉ/trà sữa), đúng với định hướng giải trí trong `mission.md`.
 - **Output ra gì?**
-  - Ván chơi có bom rơi xen kẽ xu, có bộ đếm 3 mạng, và tự động chuyển sang trạng thái thua khi mất hết 3 mạng.
+  - Ván chơi có tác nhân tốt rơi xen kẽ tác nhân stress, có bộ đếm 3 mạng, và tự động chuyển sang trạng thái thua khi mất hết 3 mạng.
 - **Kiểm tra output & Điều kiện qua Phase 6:**
-  - Chạm 1 quả bom trừ đúng 1 mạng (từ 3 → 2 → 1 → 0).
-  - Khi mạng về 0, game dừng sinh xu/bom và chuyển sang trạng thái `GAME_OVER`.
+  - Đập nhầm 1 tác nhân tốt trừ đúng 1 mạng (từ 3 → 2 → 1 → 0).
+  - Khi mạng về 0, game dừng sinh vật thể và chuyển sang trạng thái `GAME_OVER`.
 
 ---
 
 ## Phase 6 – UI & Feedback
 - **Xây dựng chức năng gì?**
-  - Giao diện Start Screen, HUD hiển thị điểm số & số mạng còn lại, và màn hình Game Over.
-  - Hiệu ứng chữ động viên/cổ vũ khi bắt trúng xu (kích thước chữ và hiệu ứng khác nhau tùy theo xu thường, xu to, xu đặc biệt).
-  - Âm thanh nhặt xu, âm thanh chạm bom và nhạc nền thư giãn nhẹ nhàng.
+  - Giao diện Start Screen, HUD hiển thị điểm số & số mạng còn lại, và màn hình Game Over theo phong cách học đường đáng yêu.
+  - Hiệu ứng chữ động viên/cổ vũ nhí nhảnh khi đập trúng stress (kích thước chữ và hiệu ứng khác nhau tùy theo cấp độ Nhẹ, Vừa, Nặng).
+  - Âm thanh vung gậy/đập trúng stress, âm thanh đập nhầm tác nhân tốt và nhạc nền thư giãn vui tươi.
 - **Để làm gì?**
-  - Mang lại trải nghiệm thư giãn, khích lệ tinh thần người chơi đúng với **Purpose** của sản phẩm.
+  - Mang lại trải nghiệm thư giãn, khích lệ tinh thần học sinh/sinh viên đúng với **Purpose** của sản phẩm.
 - **Output ra gì?**
-  - Game có đầy đủ giao diện, chữ khen ngợi bay lên khi ăn xu, và âm thanh/nhạc nền dễ chịu.
+  - Game có đầy đủ giao diện, chữ khen ngợi bay lên khi đập stress, và âm thanh/nhạc nền dễ chịu.
 - **Kiểm tra output & Điều kiện qua Phase 7:**
-  - Toàn bộ chữ động viên hiển thị rõ ràng, không che mất tầm nhìn, khác biệt rõ giữa 3 loại xu.
+  - Toàn bộ chữ động viên hiển thị rõ ràng, không che mất tầm nhìn, khác biệt rõ giữa 3 cấp độ.
   - Âm thanh phát đúng thời điểm, không bị rè hay chồng chéo khó chịu.
 
 ---
@@ -97,7 +98,7 @@ Dự án được chia thành **7 Phase nhỏ, tập trung**, mỗi phase chỉ 
 ## Phase 7 – MVP & Release
 - **Xây dựng chức năng gì?**
   - Lưu và hiển thị **High Score** bằng `localStorage`, cùng nút **Chơi lại (Replay)** mượt mà.
-  - Kiểm thử toàn bộ luồng chơi trên các trình duyệt phổ biến (Chrome, Edge...) và cân chỉnh tốc độ rơi/tỉ lệ bom-xu.
+  - Kiểm thử toàn bộ luồng chơi trên các trình duyệt phổ biến (Chrome, Edge...) và cân chỉnh tốc độ rơi/tỉ lệ tác nhân stress – tác nhân tốt.
   - Build và deploy lên hosting tĩnh (GitHub Pages / Vercel / Netlify).
 - **Để làm gì?**
   - Đưa sản phẩm hoàn chỉnh đến tay người dùng thật trên web.
