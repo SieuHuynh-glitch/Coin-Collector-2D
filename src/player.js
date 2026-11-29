@@ -44,18 +44,23 @@ export class Player {
    * @param {number} canvasHeight - Logical canvas height (600).
    */
   constructor(canvasWidth, canvasHeight) {
-    this.width = 76;
-    this.height = 116;
-    this.halfWidth = this.width / 2;
-    this.halfHeight = this.height / 2;
+    this.canvasWidth = canvasWidth;
+    this.canvasHeight = canvasHeight;
 
-    // Extra margin on left/top so the bat head doesn't clip when swinging (-1.05 rad)
-    this.leftMargin = 72;
-    this.topMargin = 72;
+    this.gripPivotY = 30;
+    // Key extreme points of the bat relative to (0, 0), before rotation:
+    // Top-left (-14, -52), Top-right (14, -52), Bottom-knob-left (-8, 48), Bottom-knob-right (8, 48),
+    // Hand right edge (+22, 46)
+    this.localExtremes = [
+      { x: -14, y: -52 },
+      { x: 14, y: -52 },
+      { x: -14, y: 48 },
+      { x: 22, y: 48 },
+    ];
 
     // Start centered horizontally near the lower area of the canvas.
     this.x = canvasWidth / 2;
-    this.y = canvasHeight - this.halfHeight - 24;
+    this.y = canvasHeight - 72;
 
     // Swing animation state
     this.isSwinging = false;
@@ -63,11 +68,10 @@ export class Player {
     this.swingDuration = 0.22; // seconds
     this.swingAngle = 0;
     this.swingProgress = 0;
-    this.gripPivotY = 30;
     this.batGradient = null;
 
     // Load inline SVG of a cute hand gripping the bat handle.
-    const handSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+    const handSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">
       <g stroke="#6b3e26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
         <rect x="14" y="10" width="22" height="24" rx="9" fill="#ffd1a9"/>
         <rect x="9" y="9" width="14" height="6" rx="3" fill="#ffdfc4"/>
@@ -77,20 +81,57 @@ export class Player {
         <path d="M22 10 C25 4, 33 6, 31 13" fill="#ffd1a9"/>
       </g>
     </svg>`;
+    this.handImageFailed = false;
     this.handImage = new Image();
+    this.handImage.onerror = () => {
+      this.handImageFailed = true;
+    };
     this.handImage.src = `data:image/svg+xml;utf8,${encodeURIComponent(handSvg)}`;
   }
 
   /**
-   * Move the bat to (targetX, targetY) while keeping its full bounds (including swing reach) inside the canvas.
+   * Compute exact min/max offsets from (this.x, this.y) for the current swingAngle.
+   * @returns {{ minX: number, maxX: number, minY: number, maxY: number }}
+   */
+  getRotatedOffsets() {
+    const cos = Math.cos(this.swingAngle);
+    const sin = Math.sin(this.swingAngle);
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let minY = Infinity;
+    let maxY = -Infinity;
+
+    for (const pt of this.localExtremes) {
+      const dy = pt.y - this.gripPivotY;
+      const rx = pt.x * cos - dy * sin;
+      const ry = this.gripPivotY + pt.x * sin + dy * cos;
+      if (rx < minX) minX = rx;
+      if (rx > maxX) maxX = rx;
+      if (ry < minY) minY = ry;
+      if (ry > maxY) maxY = ry;
+    }
+
+    return { minX, maxX, minY, maxY };
+  }
+
+  /**
+   * Clamp (this.x, this.y) so the bat's rotated geometry stays strictly inside the canvas.
+   */
+  clampToBounds() {
+    const { minX, maxX, minY, maxY } = this.getRotatedOffsets();
+    this.x = clamp(this.x, -minX, this.canvasWidth - maxX);
+    this.y = clamp(this.y, -minY, this.canvasHeight - maxY);
+  }
+
+  /**
+   * Move the bat to (targetX, targetY) while keeping its full bounds inside the canvas.
    * @param {number} targetX
    * @param {number} targetY
-   * @param {number} canvasWidth
-   * @param {number} canvasHeight
    */
-  setPosition(targetX, targetY, canvasWidth, canvasHeight) {
-    this.x = clamp(targetX, this.leftMargin, canvasWidth - this.halfWidth);
-    this.y = clamp(targetY, this.topMargin, canvasHeight - this.halfHeight);
+  setPosition(targetX, targetY) {
+    this.x = targetX;
+    this.y = targetY;
+    this.clampToBounds();
   }
 
   /**
@@ -104,30 +145,7 @@ export class Player {
   }
 
   /**
-   * Whether the bat is currently in the active forward-smash window (for Phase 4 collision).
-   * @returns {boolean}
-   */
-  isHitActive() {
-    return this.isSwinging && this.swingProgress >= 0.1 && this.swingProgress <= 0.65;
-  }
-
-  /**
-   * Get the circular hitbox of the bat head in logical canvas coordinates (for Phase 4 collision).
-   * @returns {{ x: number, y: number, radius: number }}
-   */
-  getHitbox() {
-    const headDistance = 64; // distance from gripPivotY (30) to bat head (-34)
-    const pivotY = this.y + this.gripPivotY;
-    // Local (0, -headDistance) rotated by this.swingAngle around (this.x, pivotY)
-    return {
-      x: this.x + headDistance * Math.sin(this.swingAngle),
-      y: pivotY - headDistance * Math.cos(this.swingAngle),
-      radius: 26,
-    };
-  }
-
-  /**
-   * Update swing animation state.
+   * Update swing animation state (fast smash forward, smooth return).
    * @param {number} dt - Elapsed time in seconds.
    */
   update(dt) {
@@ -140,8 +158,20 @@ export class Player {
     this.swingTimer += dt;
     this.swingProgress = Math.min(this.swingTimer / this.swingDuration, 1);
 
-    // Quick forward smash then smooth return: sin(progress * PI) peaks at 1.0
-    this.swingAngle = -Math.sin(this.swingProgress * Math.PI) * 1.05;
+    // Asymmetric curve: first 35% snaps forward, remaining 65% eases smoothly back
+    const smashSplit = 0.35;
+    let factor;
+    if (this.swingProgress < smashSplit) {
+      const t = this.swingProgress / smashSplit;
+      factor = Math.sin(t * (Math.PI / 2));
+    } else {
+      const t = (this.swingProgress - smashSplit) / (1 - smashSplit);
+      factor = Math.cos(t * (Math.PI / 2));
+    }
+    this.swingAngle = -factor * 1.05;
+
+    // Re-clamp in case the bat swings near the left or top edge
+    this.clampToBounds();
 
     if (this.swingProgress >= 1) {
       this.isSwinging = false;
@@ -166,11 +196,11 @@ export class Player {
     ctx.save();
     ctx.translate(this.x, this.y);
 
-    // Motion arc drawn in unrotated space so it trails behind the swing
-    if (this.isSwinging) {
+    // Motion arc drawn in unrotated space, strictly along the left swing path (-PI/2 to -PI/2 + swingAngle)
+    if (this.isSwinging && this.swingAngle < -0.02) {
       ctx.save();
       ctx.beginPath();
-      ctx.arc(0, this.gripPivotY, 72, -Math.PI * 0.82, -Math.PI * 0.35);
+      ctx.arc(0, this.gripPivotY, 72, -Math.PI / 2 + this.swingAngle, -Math.PI / 2);
       ctx.lineWidth = 6;
       ctx.lineCap = 'round';
       ctx.strokeStyle = `rgba(255, 183, 77, ${(0.55 * (1 - this.swingProgress)).toFixed(2)})`;
@@ -232,7 +262,7 @@ export class Player {
     ctx.stroke();
 
     // 3. Hand SVG gripping the handle
-    if (this.handImage.complete && this.handImage.naturalWidth > 0) {
+    if (!this.handImageFailed && this.handImage.complete && this.handImage.naturalWidth > 0) {
       ctx.drawImage(this.handImage, -14, 10, 36, 36);
     }
 

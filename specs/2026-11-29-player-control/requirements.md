@@ -13,7 +13,7 @@ Mục tiêu là tạo ra đối tượng **gậy bóng chày** kèm cơ chế đ
 - Quy đổi chính xác tọa độ chuột từ màn hình (viewport/CSS) sang hệ tọa độ logic `800×600` của Canvas (kể cả khi cửa sổ trình duyệt bị resize).
 - Xử lý giới hạn biên (clamp) trên cả 4 cạnh (trái, phải, trên, dưới) để gậy luôn nằm trọn trong phạm vi Canvas `800×600`, không bị lọt ra ngoài mép.
 - **Ẩn con trỏ chuột mặc định** khi di chuyển trong vùng Canvas (`cursor: none`) và hiển thị **bàn tay (SVG) đang nắm cán gậy bóng chày**.
-- **Nhắc nhở khi chuột ra ngoài Canvas:** Khi người chơi di chuột ra ngoài vùng Canvas, hiển thị lớp phủ mờ nhẹ giữa màn hình với dòng chữ `"Hãy di chuột vào màn hình chơi để tiếp tục >.<!"` và tự động ẩn khi chuột quay lại.
+- **Nhắc nhở khi chuột ra ngoài Canvas:** Khi người chơi di chuột ra ngoài vùng Canvas, hiển thị lớp phủ pastel nhẹ giữa màn hình với dòng chữ `"Hãy di chuột vào màn hình chơi để tiếp tục >.<!"` và tự động ẩn khi chuột quay lại. (Ở Phase 2 chưa có vật thể rơi; từ Phase 3–5 trở đi, khi chuột ra ngoài Canvas sẽ **tạm dừng (pause)** sinh và rơi vật thể để người chơi không bị mất mạng oan).
 
 ### Không bao gồm (Out of Scope)
 - Sinh tác nhân gây stress 3 cấp độ (Phase 3).

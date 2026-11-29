@@ -11,9 +11,9 @@
 8. **Console & Build:** Console trình duyệt không có lỗi (0 errors) và lệnh `npm run build` chạy thành công.
 
 ## Danh sách kiểm tra trước khi Merge
-- [ ] Đã kiểm tra thủ công trên trình duyệt (di chuột tự do X/Y, click vung gậy, chạm 4 biên, resize cửa sổ) và đạt toàn bộ tiêu chí nghiệm thu.
-- [ ] Đã kiểm tra ẩn con trỏ chuột trong Canvas và bàn tay SVG hiển thị đúng vị trí nắm cán gậy.
-- [ ] Đã kiểm tra thông báo `"Hãy di chuột vào màn hình chơi để tiếp tục >.<!"` hiện khi chuột ra ngoài Canvas và tự ẩn khi quay lại.
-- [ ] Console trình duyệt sạch (0 errors).
-- [ ] `npm run build` chạy thành công không có lỗi.
-- [ ] Code tách module `src/player.js` sạch sẽ, tuân thủ [tech-stack.md](../tech-stack.md).
+- [x] Đã kiểm tra thủ công trên trình duyệt (di chuột tự do X/Y, click vung gậy, chạm 4 biên, resize cửa sổ) và đạt toàn bộ tiêu chí nghiệm thu.
+- [x] Đã kiểm tra ẩn con trỏ chuột trong Canvas và bàn tay SVG hiển thị đúng vị trí nắm cán gậy.
+- [x] Đã kiểm tra thông báo `"Hãy di chuột vào màn hình chơi để tiếp tục >.<!"` hiện khi chuột ra ngoài Canvas và tự ẩn khi quay lại.
+- [x] Console trình duyệt sạch (0 errors).
+- [x] `npm run build` chạy thành công không có lỗi.
+- [x] Code tách module `src/player.js` sạch sẽ, tuân thủ [tech-stack.md](../tech-stack.md).

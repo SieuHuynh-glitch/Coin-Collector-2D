@@ -1,6 +1,16 @@
 # Changelog
 
-Tất cả các thay đổi đáng chú ý của dự án **Coin Collector 2D** sẽ được ghi lại tại đây, tổng hợp theo ngày từ lịch sử Git commits.
+Tất cả các thay đổi đáng chú ý của dự án **Stress Smash** sẽ được ghi lại tại đây, tổng hợp theo ngày từ lịch sử Git commits.
+
+## [2026-11-29]
+
+### Added
+- Hoàn thiện Phase 2 – Player Control: gậy bóng chày kèm bàn tay SVG nắm cán gậy (`src/player.js`), animation vung gậy khi click chuột trái, ẩn con trỏ chuột trong Canvas và thông báo nhắc nhở khi chuột ra ngoài Canvas.
+- Tách module `src/background.js` (nền vở học đường pastel) và `src/input.js` (xử lý chuột & lọc nút chuột trái) từ `src/main.js`.
+- Thêm bộ specs cho Phase 2 (`specs/2026-11-29-player-control/`).
+
+### Changed
+- Chuyển đổi chủ đề dự án từ **Coin Collector 2D** sang **Stress Smash** (phong cách học đường, nhí nhảnh, đáng yêu) và đồng bộ toàn bộ `mission.md`, `roadmap.md`, `tech-stack.md`, `package.json`, `index.html`.
 
 ## [2026-11-28]
 
