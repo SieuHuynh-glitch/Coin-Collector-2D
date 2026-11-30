@@ -2,6 +2,12 @@
 
 Tất cả các thay đổi đáng chú ý của dự án **Stress Smash** sẽ được ghi lại tại đây, tổng hợp theo ngày từ lịch sử Git commits.
 
+## [2026-11-30]
+
+### Added
+- Thêm bộ 4 Agent Skills cho quy trình Spec-Driven Development (SDD): `feature-spec`, `project-replanning`, `mvp`, và `legacy-support` (`.agent/.skills/skills/sdd-skills/`).
+- Thêm bộ 4 Core SDD Project Rules: `sdd-workflow.md`, `project-context.md`, `git-safety.md`, và `implementation-validation.md` (`.agent/rules/`).
+
 ## [2026-11-29]
 
 ### Added
